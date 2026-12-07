@@ -9,6 +9,12 @@ public class EnemyAI : MonoBehaviour
 
     [SerializeField] float turnSpeed = 5.0f;
 
+    [SerializeField] float attackDamage = 10f;
+    [SerializeField] float attackCooldown = 1f;
+
+    float nextAttackTime;
+
+
     float distanceToTarget = Mathf.Infinity;
 
     private bool isProvoked = false;
@@ -17,20 +23,31 @@ public class EnemyAI : MonoBehaviour
 
     EnemyHealth health;
 
-
+    Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         nma = GetComponent<NavMeshAgent>();
+        health = GetComponent<EnemyHealth>();
+        animator = GetComponentInChildren<Animator>();
 
-        target = FindAnyObjectByType<PlayerHealth>().transform;
+        if (target == null)
+        {
+            PlayerHealth player = FindAnyObjectByType<PlayerHealth>();
+            if (player != null)
+                target = player.transform;
+        }
     }
+
 
     // Update is called once per frame
     void Update()
     {
-        if(health.isDead)
+        if (health == null || nma == null || target == null || animator == null)
+            return;
+
+        if (health.isDead)
         {
             enabled = false;
 
@@ -67,20 +84,32 @@ public class EnemyAI : MonoBehaviour
 
     private void ChaseTarget()
     {
-        GetComponentInChildren<Animator>().SetBool("attack", false);
+        animator.SetBool("attack", false);
 
-        GetComponentInChildren<Animator>().SetTrigger("run");
+        animator.SetTrigger("run");
 
         nma.SetDestination(target.position);
     }
 
     private void AttackTarget()
     {
-        GetComponentInChildren<Animator>().SetBool("attack", true);
+        animator.SetBool("attack", true);
 
-        //temp for now to show that the enemy is attacking
-        //print(name + " is attacking " + target.name);
+        if (Time.time < nextAttackTime)
+            return;
+
+        PlayerHealth playerHealth = target.GetComponent<PlayerHealth>();
+
+        if (playerHealth == null)
+        {
+            Debug.LogError("Couldn't find PlayerHealth on the target.", this);
+            return;
+        }
+
+        playerHealth.TakeDamage(attackDamage);
+        nextAttackTime = Time.time + attackCooldown;
     }
+
 
     private void FaceTarget()
     {

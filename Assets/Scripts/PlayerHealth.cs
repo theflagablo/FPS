@@ -16,12 +16,15 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float damage)
     {
         hitPoints -= damage;
+        Debug.Log("Player HP: " + hitPoints);
 
-        if (hitPoints <= damage)
+        if (hitPoints <= 0f)
         {
-            print("player died");
+            hitPoints = 0f;
+            Debug.Log("Player died");
         }
     }
+
 
     // Students add TakeDamage() in Week 15.
     // Students add Die() in Week 16.
