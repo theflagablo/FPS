@@ -5,6 +5,13 @@ public class PlayerHealth : MonoBehaviour
 {
     // How much damage the enemy can take before it dies.
     [SerializeField] float hitPoints = 100f;
+    [SerializeField] float maxHitPoints = 100f;
+
+    public void Heal(float amount)
+    {
+        if (hitPoints <= 0f) return; // Don't revive a dead player
+        hitPoints = Mathf.Min(hitPoints + amount, maxHitPoints);
+    }
 
     // True once the enemy has died. Other scripts check it through IsDead().
 

@@ -9,11 +9,7 @@ public class EnemyAI : MonoBehaviour
 
     [SerializeField] float turnSpeed = 5.0f;
 
-    [SerializeField] float attackDamage = 10f;
-    [SerializeField] float attackCooldown = 1f;
-
-    float nextAttackTime;
-
+    
 
     float distanceToTarget = Mathf.Infinity;
 
@@ -95,9 +91,7 @@ public class EnemyAI : MonoBehaviour
     {
         animator.SetBool("attack", true);
 
-        if (Time.time < nextAttackTime)
-            return;
-
+        
         PlayerHealth playerHealth = target.GetComponent<PlayerHealth>();
 
         if (playerHealth == null)
@@ -106,8 +100,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        playerHealth.TakeDamage(attackDamage);
-        nextAttackTime = Time.time + attackCooldown;
+        
     }
 
 
