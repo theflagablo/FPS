@@ -11,6 +11,9 @@ public class EnemyAttack : MonoBehaviour
     }
     public void AttackHitEvent()
     {
+        // First line inside AttackHitEvent()
+        Debug.Log("AttackHitEvent fired on " + gameObject.name);
+
         if (target == null)
         {
             return;

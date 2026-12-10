@@ -1,26 +1,20 @@
 using UnityEngine;
 
-// Tracks an enemy's health and whether it's dead.
 public class EnemyHealth : MonoBehaviour
 {
-    // How much damage the enemy can take before it dies.
     [SerializeField] float hitPoints = 100f;
 
-    // True once the enemy has died. Other scripts check it through IsDead().
     public bool isDead = false;
-    // The enemy's collider, which gets turned off when the enemy dies.
-    Collider enemyColl;
 
-    // Runs once when the object loads.
+    Collider enemyColl;
+    Animator animator;
+
     void Awake()
     {
-        // Grab the collider on this same GameObject.
         enemyColl = GetComponent<Collider>();
-
-        
+        animator = GetComponentInChildren<Animator>(true);
     }
 
-    // Lets other scripts ask whether the enemy is dead.
     public bool IsDead()
     {
         return isDead;
@@ -32,26 +26,34 @@ public class EnemyHealth : MonoBehaviour
 
         hitPoints -= damage;
 
-        if(hitPoints <= damage)
+        if (hitPoints <= 0f)
         {
-            //Destroy(gameObject);
-            //print("You're dead, bozo!");
             Die();
         }
     }
 
     private void Die()
     {
-        if(isDead)
-        {
+        if (isDead)
             return;
-        }
 
         isDead = true;
 
-        enemyColl.enabled = false;
+        if (enemyColl != null)
+            enemyColl.enabled = false;
 
-        GetComponent<Animator>().SetTrigger("die");
+        if (animator != null)
+        {
+            string deathTrigger = Random.value < 0.5f
+                ? "enemyDeathforward"
+                : "enemyDeathback";
+
+            animator.SetTrigger(deathTrigger);
+        }
+        else
+        {
+            Debug.LogError("No Animator found on this enemy or its children.", this);
+        }
     }
-    
+
 }

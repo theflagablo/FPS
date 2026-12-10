@@ -84,20 +84,24 @@ public class Weapon : MonoBehaviour
     // Everything that happens when the gun fires.
     void Shoot()
     {
-        if(ammo.GetCurrentAmmo(ammoType) > 0)
+        int currentAmmo = ammo.GetCurrentAmmo(ammoType);
+        Debug.Log($"{name}: Shoot reached. Ammo = {currentAmmo}");
+
+        if (currentAmmo <= 0)
         {
-            ProcessRaycast();
-
-            // Muzzle flash effect
-            PlayMuzzleFlash();
-
-            ammo.ReduceCurrentAmmo(ammoType);
-
-            //play a shooty sound
+            Debug.LogWarning($"{name}: No ammo, so the muzzle flash is skipped.");
+            return;
         }
 
+        ProcessRaycast();
+
+        Debug.Log($"{name}: About to call PlayMuzzleFlash.");
+        PlayMuzzleFlash();
+
+        ammo.ReduceCurrentAmmo(ammoType);
 
     }
+
 
     // Fires the raycast and reports what it hits.
     void ProcessRaycast()
@@ -127,10 +131,20 @@ public class Weapon : MonoBehaviour
         }
     }
 
-   private void PlayMuzzleFlash()
+    private void PlayMuzzleFlash()
     {
-        muzzleFlash.Play();
+        if (muzzleFlash == null)
+        {
+            Debug.LogError($"{name}: muzzleFlash is NOT assigned in this weapon's Inspector.", this);
+            return;
+        }
+
+        Debug.Log($"{name}: Playing '{muzzleFlash.name}'. " +
+                  $"Active in hierarchy: {muzzleFlash.gameObject.activeInHierarchy}");
+
+        muzzleFlash.Play(true);
     }
+
 
     private void CreateImpact(RaycastHit hit)
     {
