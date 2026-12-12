@@ -55,10 +55,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.434322
+  m_Radius: 0.91546905
   m_Height: 3.807408
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0.048336625}
+  m_Center: {x: 0.04, y: 0.8000001, z: -0.04}
 --- !u!195 &2056821481874539474
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   target: {fileID: 0}
-  chaseRange: 4.4
+  chaseRange: 10
   turnSpeed: 15
 --- !u!114 &6560548544309446200
 MonoBehaviour:
