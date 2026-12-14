@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] float hitPoints = 100f;
+    [SerializeField] bool isWinningEnemy = false;
+    [SerializeField] float menuDelay = 2f;
 
     public bool isDead = false;
 
@@ -22,6 +25,9 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+            return;
+
         BroadcastMessage("OnDamageTaken");
 
         hitPoints -= damage;
@@ -54,6 +60,15 @@ public class EnemyHealth : MonoBehaviour
         {
             Debug.LogError("No Animator found on this enemy or its children.", this);
         }
+
+        if (isWinningEnemy)
+        {
+            Invoke(nameof(ReturnToMainMenu), menuDelay);
+        }
     }
 
+    private void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene("menu");
+    }
 }

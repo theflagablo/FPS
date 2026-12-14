@@ -3630,7 +3630,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 4196
+  m_VersionIndex: 4214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -7245,7 +7245,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 4193
+  m_VersionIndex: 4211
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -7412,8 +7412,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.1502876, y: 1.0805588, z: 1.2792053}
-  m_Center: {x: 0.013689041, y: -0.06188965, z: 0.21495056}
+  m_Size: {x: 1.5467644, y: 1.4938316, z: 1.8567009}
+  m_Center: {x: 0.049715042, y: 0.14474678, z: 0.18970299}
 --- !u!114 &-8637009298695461657
 MonoBehaviour:
   m_ObjectHideFlags: 0

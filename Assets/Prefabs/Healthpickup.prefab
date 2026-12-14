@@ -68,7 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 269923eeefd650b429dcf922355c6d74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
-  healAmount: 25
+  healAmount: 50
 --- !u!1001 &2975138690569825128
 PrefabInstance:
   m_ObjectHideFlags: 0
